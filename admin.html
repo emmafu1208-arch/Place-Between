@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · A Place Between</title>
+<style>
+:root{--cream:#fbf7ef;--paper:#fffdf8;--ink:#302d28;--muted:#706b60;--orange:#c66c3d;--line:#e9e0d2;--sage:#87927a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 Arial,sans-serif}.wrap{width:min(850px,calc(100% - 32px));margin:42px auto 70px}.brand{font:25px Georgia,serif}.brand span{color:var(--orange)}.sub{color:var(--muted);margin:5px 0 28px}.panel{background:var(--paper);border:1px solid var(--line);padding:26px;border-radius:8px;margin:18px 0}.panel h2{font:25px Georgia,serif;margin:0 0 6px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}label{display:block;font-weight:600;font-size:13px;margin:16px 0 6px}input,textarea{width:100%;padding:11px 12px;border:1px solid #d9d0c3;border-radius:4px;background:white;font:14px Arial;color:var(--ink)}textarea{min-height:86px;resize:vertical}button{border:0;border-radius:4px;padding:12px 18px;background:var(--orange);color:white;font-weight:600;cursor:pointer;margin-top:18px}button.secondary{background:#e9e4d7;color:var(--ink)}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.status{font-size:13px;color:var(--muted);margin-top:12px}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}a{color:var(--orange)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.two{grid-template-columns:1fr}.panel{padding:19px}}
+</style></head><body><main class="wrap">
+<div class="brand">A Place <span>Between</span> · Admin</div><p class="sub">A quiet space to care for the words and stories on your website.</p>
+<section class="panel" id="loginPanel"><h2>Welcome back</h2><p class="hint">Sign in with the account you created in Supabase Authentication.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+<button id="loginBtn">Sign in</button><p id="loginStatus" class="status" aria-live="polite"></p></section>
+<section id="editor" class="hidden">
+<div class="row"><div><h2 style="font:30px Georgia,serif;margin:0">Your website content</h2><p class="hint">Changes are saved to Supabase and appear on the public website.</p></div><button id="logoutBtn" class="secondary" style="margin-left:auto">Sign out</button></div>
+<form id="contentForm">
+<div class="panel"><h2>Homepage introduction</h2>
+<label>Small heading</label><input name="heroEyebrow">
+<label>Main headline</label><textarea name="heroTitle"></textarea>
+<label>Introduction paragraph</label><textarea name="heroDescription"></textarea>
+<label>Welcome section heading</label><input name="introTitle">
+<label>Welcome paragraph 1</label><textarea name="introParagraph1"></textarea>
+<label>Welcome paragraph 2</label><textarea name="introParagraph2"></textarea></div>
+<div class="panel"><h2>Our Stories</h2><p class="hint">One story per line. Format: title | description</p>
+<label>Section heading</label><input name="storyHeading"><label>Section introduction</label><textarea name="storyIntro"></textarea>
+<label>Story cards</label><textarea name="stories" placeholder="Between Homes | Description&#10;Growing Into Yourself | Description"></textarea>
+<label>Note below the cards</label><textarea name="storyNote"></textarea></div>
+<div class="panel"><h2>Words for You</h2><p class="hint">Enter one message per line.</p>
+<label>Section heading</label><input name="wordsHeading"><label>Section introduction</label><textarea name="wordsIntro"></textarea>
+<label>Messages</label><textarea name="words"></textarea></div>
+<div class="panel"><h2>Quote</h2><label>Quote text</label><textarea name="quote"></textarea><label>Small caption</label><input name="quoteCaption"></div>
+<div class="panel"><h2>Resources</h2><p class="hint">One resource per line. Format: title | description | full URL</p>
+<label>Section heading</label><input name="resourcesHeading"><label>Section introduction</label><textarea name="resourcesIntro"></textarea>
+<label>Resource links</label><textarea name="resources" placeholder="Learning for Justice | Description | https://www.learningforjustice.org/"></textarea></div>
+<div class="panel"><h2>About</h2><label>Small heading</label><input name="aboutEyebrow"><label>Main heading</label><input name="aboutTitle"><label>Paragraph 1</label><textarea name="aboutParagraph1"></textarea><label>Paragraph 2</label><textarea name="aboutParagraph2"></textarea></div>
+<div class="panel"><h2>Closing section and footer</h2><label>Small heading</label><input name="closingEyebrow"><label>Main heading</label><textarea name="closingTitle"></textarea><label>Description</label><textarea name="closingDescription"></textarea><label>Footer tagline</label><input name="footerTagline"></div>
+<div class="row"><button id="saveBtn" type="submit">Save website changes</button><a href="./" target="_blank" rel="noopener">View public website ↗</a></div><p id="saveStatus" class="status" aria-live="polite"></p>
+</form></section>
+<p class="small">Admin access is protected by Supabase sign-in and database permissions. Keep your password private. Never add a service_role key to this website.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id), form=$('contentForm');
+let client=null;
+const fields=['heroEyebrow','heroTitle','heroDescription','introTitle','introParagraph1','introParagraph2','storyHeading','storyIntro','storyNote','wordsHeading','wordsIntro','quote','quoteCaption','resourcesHeading','resourcesIntro','aboutEyebrow','aboutTitle','aboutParagraph1','aboutParagraph2','closingEyebrow','closingTitle','closingDescription','footerTagline'];
+function ready(){return window.SUPABASE_URL&&!window.SUPABASE_URL.includes('YOUR_')&&window.SUPABASE_ANON_KEY&&!window.SUPABASE_ANON_KEY.includes('YOUR_')}
+function say(id,msg){$(id).textContent=msg}
+function listText(items,kind){return (items||[]).map(x=>kind==='stories'?x.title+' | '+x.description:kind==='resources'?x.title+' | '+x.description+' | '+x.url:x).join('\n')}
+function parseLines(value,kind){return value.split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{const p=line.split('|').map(v=>v.trim());if(kind==='stories')return {title:p[0]||'',description:p.slice(1).join(' | ')};if(kind==='resources')return {title:p[0]||'',description:p[1]||'',url:p[2]||''};return line;})}
+function fill(c){fields.forEach(k=>form.elements[k].value=c[k]||'');form.elements.stories.value=listText(c.stories,'stories');form.elements.words.value=listText(c.words,'words');form.elements.resources.value=listText(c.resources,'resources')}
+async function load(){const {data,error}=await client.from('site_content').select('content').eq('id','main').single();if(error){say('saveStatus','Could not load content: '+error.message);return}fill(data.content||{});$('loginPanel').classList.add('hidden');$('editor').classList.remove('hidden')}
+$('loginBtn').addEventListener('click',async()=>{if(!ready()){say('loginStatus','First add your Supabase Project URL and publishable key to supabase-config.js.');return}client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);const {error}=await client.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){say('loginStatus',error.message);return}await load()});
+$('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();$('editor').classList.add('hidden');$('loginPanel').classList.remove('hidden');say('loginStatus','You have signed out.')});
+form.addEventListener('submit',async e=>{e.preventDefault();const btn=$('saveBtn');btn.disabled=true;say('saveStatus','Saving…');const c={};fields.forEach(k=>c[k]=form.elements[k].value.trim());c.stories=parseLines(form.elements.stories.value,'stories');c.words=parseLines(form.elements.words.value,'words');c.resources=parseLines(form.elements.resources.value,'resources');for(const r of c.resources){if(!/^https:\/\//i.test(r.url)){say('saveStatus','Every resource URL must start with https://');btn.disabled=false;return}}const {error}=await client.from('site_content').upsert({id:'main',content:c,updated_at:new Date().toISOString()});say('saveStatus',error?'Could not save: '+error.message:'Saved! Your public website will update shortly.');btn.disabled=false});
+if(ready()){client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);client.auth.getSession().then(({data})=>{if(data.session)load()})}
+</script></body></html>
