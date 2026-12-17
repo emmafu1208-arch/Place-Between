@@ -73,3 +73,7 @@ create policy "Only site owner can delete site content"
 on public.site_content for delete
 to authenticated
 using ((auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL');
+
+-- Grant API roles the table privileges; RLS policies above still control which rows/actions are allowed.
+grant select on public.site_content to anon, authenticated;
+grant insert, update, delete on public.site_content to authenticated;
