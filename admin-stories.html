@@ -28,7 +28,7 @@ async function reviewTable(table,rootId,titleField){
  result.data.forEach(function(item){
   const card=document.createElement('article');card.className='admin-card';
   const body=document.createElement('p');body.className='body';body.textContent=item[titleField]||item.body||'(empty)';
-  const meta=document.createElement('p');meta.className='meta';meta.textContent=(item.pen_name||'Anonymous')+' · '+new Date(item.created_at).toLocaleString()+' · '+item.status;
+  const meta=document.createElement('p');meta.className='meta';meta.textContent=(item.pen_name||'Anonymous')+(item.location?' · From: '+item.location:'')+' · '+new Date(item.created_at).toLocaleString()+' · '+item.status;
   const actions=document.createElement('div');actions.className='actions';
   [['Approve','approved'],['Reject','rejected']].forEach(function(pair){actions.appendChild(makeButton(pair[0],async function(){const r=await db.from(table).update({status:pair[1]}).eq('id',item.id);if(r.error){byId('dashStatus').textContent=r.error.message;return;}byId('dashStatus').textContent='Updated.';await refreshAll();}));});
   actions.appendChild(makeButton('Delete',async function(){if(!window.confirm('Permanently delete this submission?'))return;const r=await db.from(table).delete().eq('id',item.id);if(r.error){byId('dashStatus').textContent=r.error.message;return;}await refreshAll();}));
