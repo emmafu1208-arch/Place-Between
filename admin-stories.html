@@ -9,7 +9,7 @@
 <body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="index.html">A Place <span>Between</span></a><a class="text-link" href="index.html">View website ↗</a></div></header>
 <main class="admin"><div class="eyebrow">Private workspace</div><h1 style="font-size:48px">Community review</h1><p>Sign in to review stories, community words, and comments before they appear publicly.</p>
-<section id="login" class="admin-card"><h2>Admin sign in</h2><label for="email">Email</label><input class="admin-input" id="email" type="email" autocomplete="username" placeholder="Admin email"><label for="password">Password</label><input class="admin-input" id="password" type="password" autocomplete="current-password" placeholder="Password"><button class="button" id="loginBtn" type="button">Sign in</button><p id="loginStatus" class="notice" role="status" aria-live="polite">Enter your admin email and password.</p></section>
+<section id="login" class="admin-card"><h2>Admin sign in</h2><label for="email">Email</label><input class="admin-input" id="email" type="email" autocomplete="username" placeholder="Admin email"><label for="password">Password</label><input class="admin-input" id="password" type="password" autocomplete="current-password" placeholder="Password"><button class="button" id="loginBtn" type="button" onclick="document.getElementById('loginStatus').textContent='Button works — connecting…';window.adminLogin && window.adminLogin();">Sign in</button><p id="loginStatus" class="notice" role="status" aria-live="polite">Enter your admin email and password.</p></section>
 <section id="dashboard" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><h2>Submissions</h2><button class="button" id="logoutBtn" type="button">Sign out</button></div><p id="dashStatus" class="notice" role="status"></p><h2>Our Stories</h2><div id="submissions"></div><h2>Community words</h2><div id="communityWords"></div><h2>Comments</h2><div id="wordComments"></div></section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -36,7 +36,7 @@ async function reviewTable(table,rootId,titleField){
  });
 }
 async function refreshAll(){await reviewTable('story_submissions','submissions','body');await reviewTable('community_words','communityWords','body');await reviewTable('word_comments','wordComments','body');}
-byId('loginBtn').addEventListener('click',async function(){
+window.adminLogin=async function(){
  showLoginMessage('Connecting…',false);const btn=byId('loginBtn');btn.disabled=true;
  try{
   if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY)throw new Error('Supabase settings are missing from supabase-config.js.');
@@ -48,7 +48,7 @@ byId('loginBtn').addEventListener('click',async function(){
   await refreshAll();byId('dashStatus').textContent='Signed in.';
  }catch(error){showLoginMessage(error.message||'Could not sign in. Please try again.',true);}
  finally{btn.disabled=false;}
-});
+};
 byId('password').addEventListener('keydown',function(e){if(e.key==='Enter')byId('loginBtn').click();});
 byId('logoutBtn').addEventListener('click',async function(){if(db)await db.auth.signOut();byId('dashboard').hidden=true;byId('login').hidden=false;showLoginMessage('You have signed out.',false);});
 })();
