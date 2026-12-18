@@ -32,3 +32,5 @@
 /* Handwritten accent for italic details and Words for You sign-off */
 em,i{font-family:'Indie Flower',cursive;font-style:normal;}
 .reminder-signoff{font:26px 'Indie Flower',cursive;color:var(--rust);text-align:right;margin:28px auto 0;max-width:850px;}
+
+.footer-contact{padding:20px 0 25px;border-top:1px solid #62645b}.footer-contact p{margin:4px 0;color:#eee4d5;font-size:13px}.footer-contact a{color:#e4b27e;text-decoration:none;border-bottom:1px solid rgba(228,178,126,.55)}.footer-contact a:hover{color:#fff;}
