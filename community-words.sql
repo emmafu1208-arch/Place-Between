@@ -1,14 +1,18 @@
 -- A Place Between: community words and comments with admin moderation.
 -- Run this once in Supabase SQL Editor.
 -- Replace YOUR_ADMIN_EMAIL with the same admin email used in story-submissions.sql.
+-- If the community_words table already exists, this safely adds the optional location field.
 
 create table if not exists public.community_words (
   id uuid primary key default gen_random_uuid(),
   body text not null check (char_length(body) between 1 and 1200),
   pen_name text not null default 'Anonymous' check (char_length(pen_name) <= 50),
+  location text check (char_length(location) <= 100),
   status text not null default 'pending' check (status in ('pending','approved','rejected')),
   created_at timestamptz not null default now()
 );
+
+alter table public.community_words add column if not exists location text;
 
 create table if not exists public.word_comments (
   id uuid primary key default gen_random_uuid(),
