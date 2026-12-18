@@ -37,3 +37,22 @@ em,i{font-family:'Indie Flower',cursive;font-style:normal;}
 
 /* Community words and comments */
 .community-words-section{padding-top:30px}.community-submit{margin:25px auto 48px}.community-word-list{max-width:850px;margin:0 auto;display:grid;gap:22px}.community-word-card{background:var(--paper);border:1px solid var(--line);padding:28px;box-shadow:0 8px 25px rgba(68,48,30,.04)}.community-word-text{font:25px/1.45 'Playfair Display',serif;color:#48433b;white-space:pre-wrap;margin:0 0 12px}.community-word-meta{font:16px 'Caveat',cursive;color:var(--rust);margin:0 0 18px}.community-comments{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.community-comments h3{font-size:20px;margin:0 0 12px}.community-comment{padding:10px 13px;background:#f4efe6;margin:8px 0}.community-comment p{margin:0;color:#514b42;font-size:13px;white-space:pre-wrap}.community-comment small{color:var(--rust);font-size:11px}.community-comment-form{margin-top:15px}.community-comment-form textarea{width:100%;min-height:75px;padding:11px;border:1px solid #dcd2c4;background:#fffefa;font:14px 'DM Sans',sans-serif}.community-comment-form input{padding:10px;border:1px solid #dcd2c4;background:#fffefa;font:13px 'DM Sans',sans-serif;width:100%;margin:8px 0}.community-comment-form button{margin-top:8px}.community-loading{color:var(--muted);text-align:center}
+
+
+/* Colorful paper-note community message wall */
+.community-words-section{padding-bottom:105px}
+.community-words-section .section-intro>p{max-width:570px;margin-left:auto;margin-right:auto}
+.community-word-list{max-width:900px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:25px}
+.community-word-card{min-height:205px;padding:30px 30px 24px;border:1px solid rgba(90,70,50,.10);border-radius:3px;box-shadow:0 12px 28px rgba(68,48,30,.08);position:relative;transition:transform .2s,box-shadow .2s}
+.community-word-card:hover{transform:translateY(-4px) rotate(0deg);box-shadow:0 17px 34px rgba(68,48,30,.12)}
+.community-word-card:nth-child(odd){transform:rotate(-.7deg)}
+.community-word-card:nth-child(even){transform:rotate(.7deg)}
+.community-word-card.note-peach{background:#f7e4d8}
+.community-word-card.note-lavender{background:#ebe6f4}
+.community-word-card.note-sage{background:#e7ebdf}
+.community-word-card.note-blue{background:#e3edf0}
+.community-word-card.note-yellow{background:#f5edcf}
+.community-word-text{font-size:clamp(21px,2.4vw,27px);line-height:1.42;color:#403a34;margin-bottom:18px}
+.community-word-meta{font-size:18px;color:#765b4c;text-align:right;margin:0}
+.community-comments{display:none}
+@media(max-width:650px){.community-word-list{grid-template-columns:1fr;gap:18px}.community-word-card:nth-child(n){transform:none}.community-word-card{min-height:0;padding:25px}}
