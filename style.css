@@ -137,20 +137,6 @@ body{background:var(--cream)}
 /* Page-specific blue palette refinements requested by the site owner */
 :root{--site-soft-blue:#dceaf0;--site-pale-blue:#edf4f7;--site-dark-blue:#243e70;--site-deep-blue:#344f91}
 
-/* Our Stories: soft blue surfaces with dark blue typography and accents */
-body.our-stories-page{background:var(--site-pale-blue)}
-.our-stories-page .page-hero{background:var(--site-soft-blue)}
-.our-stories-page .page-hero h1,.our-stories-page .content-narrow h2,.our-stories-page .section-intro h2,.our-stories-page .form-card h2{color:var(--site-dark-blue)}
-.our-stories-page .eyebrow{color:var(--site-deep-blue)}
-.our-stories-page .content-section{background:var(--site-pale-blue)}
-.our-stories-page .story-guidelines .guideline{background:var(--site-soft-blue);border:1px solid rgba(36,62,112,.12)}
-.our-stories-page .story-guidelines .guideline b{color:var(--site-dark-blue)}
-.our-stories-page .soft-panel{background:var(--site-soft-blue);border:1px solid rgba(36,62,112,.12)}
-.our-stories-page .form-card{background:#fff;border-color:rgba(36,62,112,.18)}
-.our-stories-page .button{background:var(--site-deep-blue);border-color:var(--site-deep-blue)}
-.our-stories-page .button:hover{background:var(--site-dark-blue);border-color:var(--site-dark-blue)}
-.our-stories-page .field label{color:var(--site-dark-blue)}
-
 /* Resources: preserve the varied resource cards; recolor the lower directory section */
 .resources-page .resources-directory{background:var(--site-soft-blue);border-top:1px solid rgba(36,62,112,.12)}
 .resources-page .resources-directory .eyebrow{color:var(--site-deep-blue)}
