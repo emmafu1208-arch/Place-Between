@@ -118,6 +118,6 @@ body{background:var(--cream)}
 
 /* Show the Canva design as individual pages, scaled down and centered */
 .canva-homepage{padding:24px 18px 34px;background:#e5edf2}
-.canva-embed-frame{position:relative;width:min(72%,820px);height:0;padding-top:calc(min(72%,820px) * 2.909956);margin:0 auto;overflow:hidden;border-radius:8px;box-shadow:0 2px 8px rgba(35,57,83,.14);background:#fff}
+.canva-embed-frame{position:relative;width:min(72%,820px);aspect-ratio:1 / 2.909956;margin:0 auto;overflow:hidden;border-radius:8px;box-shadow:0 2px 8px rgba(35,57,83,.14);background:#fff}
 .canva-embed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:700px){.canva-homepage{padding:14px 10px 24px}.canva-embed-frame{width:88%;padding-top:calc(88% * 2.909956)}}
+@media(max-width:700px){.canva-homepage{padding:14px 10px 24px}.canva-embed-frame{width:88%}}
