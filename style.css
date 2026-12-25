@@ -118,7 +118,7 @@ body{background:var(--cream)}
 
 /* Canva homepage embed: full-width original sizing */
 .canva-homepage{padding:0;background:#e5edf2}
-.canva-embed-frame{position:relative;width:100%;height:0;padding-top:290.9956%;padding-bottom:0;margin:1.6em 0 .9em;overflow:hidden;border-radius:8px;box-shadow:0 2px 8px rgba(63,69,81,.16);background:#fff}
+.canva-embed-frame{position:relative;width:100%;height:0;padding-top:255.1245%;padding-bottom:0;margin:1.6em 0 .9em;overflow:hidden;border-radius:8px;box-shadow:0 2px 8px rgba(63,69,81,.16);background:#fff}
 .canva-embed-frame iframe{position:absolute;width:100%;height:100%;top:0;left:0;border:0;padding:0;margin:0}
 
 /* Keep the blue navigation palette from the version the owner liked */
@@ -131,3 +131,5 @@ body{background:var(--cream)}
 .nav-links .share-link:hover{background:#243e70;border-color:#243e70;color:#fff}
 .menu-toggle{color:#243e70}
 @media(max-width:800px){.nav-links{background:#dceaf0}.nav-links a{color:#243e70}.nav-links .share-link{color:#fff}}
+
+.canva-credit{text-align:center;margin:0 0 1em;font-size:12px}.canva-credit a{color:#243e70}
