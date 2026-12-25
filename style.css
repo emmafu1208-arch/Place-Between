@@ -151,24 +151,6 @@ body.our-stories-page{background:var(--site-pale-blue)}
 .our-stories-page .button:hover{background:var(--site-dark-blue);border-color:var(--site-dark-blue)}
 .our-stories-page .field label{color:var(--site-dark-blue)}
 
-/* Words for You: blue reminder cards and a matching sign-off panel */
-body.words-page{background:var(--site-pale-blue)}
-.words-page main>.page-hero{background:var(--site-soft-blue)}
-.words-page main>.content-section:not(.community-words-section){background:var(--site-pale-blue)}
-.words-page .page-hero h1,.words-page .section-intro h2{color:var(--site-dark-blue)}
-.words-page .eyebrow{color:var(--site-deep-blue)}
-.words-page .word-card,.words-page .word-card:nth-child(2n){background:var(--site-soft-blue);border:1px solid rgba(36,62,112,.12)}
-.words-page .word-card p{color:var(--site-dark-blue)}
-.words-page .word-card span{color:var(--site-deep-blue)}
-.words-page .reminder-signoff{max-width:none;width:100%;background:var(--site-soft-blue);color:var(--site-dark-blue);padding:24px clamp(24px,5vw,60px);margin:30px 0 0;border:1px solid rgba(36,62,112,.12);text-align:right}
-.words-page .community-words-section{background:#e7f0f4}
-.words-page .community-words-section .section-intro h2{color:var(--site-dark-blue)}
-.words-page .community-word-card.note-blue{background:var(--site-soft-blue)}
-.words-page .community-word-meta{color:var(--site-deep-blue)}
-.words-page .community-submit{border-color:rgba(36,62,112,.18)}
-.words-page .community-submit h2{color:var(--site-dark-blue)}
-.words-page .community-submit .button{background:var(--site-deep-blue);border-color:var(--site-deep-blue)}
-
 /* Resources: preserve the varied resource cards; recolor the lower directory section */
 .resources-page .resources-directory{background:var(--site-soft-blue);border-top:1px solid rgba(36,62,112,.12)}
 .resources-page .resources-directory .eyebrow{color:var(--site-deep-blue)}
